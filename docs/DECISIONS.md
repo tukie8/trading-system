@@ -2,6 +2,7 @@
 
 Jeden řádek na rozhodnutí. Nejnovější nahoře. Formát: `datum | co | proč`.
 
+- 2026-12-02 | Automatický IS backtest u PR a `git pull` po merge přes self-hosted runner na NASu (`.github/workflows/backtest.yml`); data a výsledky přes `RUNTIME_ROOT` v compose | Úkol jde zadat odkudkoli (i z pracovního PC jen přes prohlížeč) a výsledek přijde do PR bez ručních kroků na NASu. OOS zůstává ruční a jednorázový.
 - 2026-11-05 | `TrendPullbackV1`: vstup vyžaduje `close_4h > ema_fast_4h` místo `close_4h > ema_slow_4h` | Sjednocení s výstupem; Freqtrade při současném entry a exit signálu vstup zahodí a výstup odloží, takže stará podmínka slibovala vstupy, které nikdy nenastaly.
 - 2026-10-22 | Přidán `docs/ROADMAP.md`: fáze s kritérii, pořadí botů spot_swing → dca_core → futures, ostrý start 300 USD z měsíčních vkladů 200 USD | Jasné podmínky, kdy jít dál; nejrizikovější bot až nakonec.
 - 2026-10-21 | `TrendPullbackV1`: `minimal_roi = {"0": 100}`, `use_exit_signal = True`, výstup při `close_4h < ema_fast_4h` s tagem `trend_lost_4h`; stoploss zůstává `-0.05`, vstupy beze změny | Místo pevných ROI cílů držet pozici do ztráty 4h trendu, se zachováním ochranného stoplossu.
