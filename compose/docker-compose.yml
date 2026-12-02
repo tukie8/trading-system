@@ -14,14 +14,17 @@ services:
   spot_swing_01:
     <<: *freqtrade
     container_name: spot_swing_01
+    # Kód (config, strategie) je vždy z tohoto checkoutu.
+    # Data a výstupy jsou v RUNTIME_ROOT (výchozí: tohle repo). Automatický
+    # backtest v PR ho nastaví na /mnt/tukieNAS/trading, aby sdílel data s NASem.
     volumes:
-      - ../shared/market_data:/freqtrade/user_data/data
-      - ../results/spot_swing_01:/freqtrade/user_data/backtest_results
+      - ${RUNTIME_ROOT:-..}/shared/market_data:/freqtrade/user_data/data
+      - ${RUNTIME_ROOT:-..}/results/spot_swing_01:/freqtrade/user_data/backtest_results
       - ../bots/spot_swing_01/config:/freqtrade/user_data/config:ro
       - ../bots/spot_swing_01/strategies:/freqtrade/user_data/strategies:ro
-      - ../bots/spot_swing_01/logs:/freqtrade/user_data/logs
-      - ../bots/spot_swing_01/state:/freqtrade/user_data/state
-      - ../bots/spot_swing_01/tmp:/freqtrade/user_data/tmp
+      - ${RUNTIME_ROOT:-..}/bots/spot_swing_01/logs:/freqtrade/user_data/logs
+      - ${RUNTIME_ROOT:-..}/bots/spot_swing_01/state:/freqtrade/user_data/state
+      - ${RUNTIME_ROOT:-..}/bots/spot_swing_01/tmp:/freqtrade/user_data/tmp
     command: >
       trade
       --config /freqtrade/user_data/config/config.json

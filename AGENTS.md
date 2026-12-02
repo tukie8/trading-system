@@ -45,7 +45,7 @@ freqtrade list-strategies -c bots/spot_swing_01/config/config.json \
   --strategy-path bots/spot_swing_01/strategies
 ```
 
-Backtesty se spouští na NASu přes `scripts/backtest.sh`, ne v sandboxu. Výsledky nevymýšlej: když jsi backtest nespustil, napiš to.
+Backtesty se spouští na NASu, ne v sandboxu: automaticky u každého PR, který mění bota (workflow `backtest`, výsledek přijde do PR jako komentář), nebo ručně přes `scripts/backtest.sh`. Výsledky nevymýšlej: do `docs/EXPERIMENTS.md` přepisuj jen čísla z komentáře runneru nebo od uživatele.
 
 ## Kde co je
 
@@ -53,4 +53,5 @@ Backtesty se spouští na NASu přes `scripts/backtest.sh`, ne v sandboxu. Výsl
 - `docs/WORKFLOW.md` – jak probíhá jedna iterace
 - `docs/DECISIONS.md` – historie rozhodnutí
 - `docs/EXPERIMENTS.md` – výsledky backtestů
+- `docs/SETUP_RUNNER.md` – runner na NASu (automatický backtest a deploy)
 - `docs/LEARNINGS.md` – poznatky z první verze projektu
