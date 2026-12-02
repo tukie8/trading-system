@@ -2,6 +2,7 @@
 
 Jeden řádek na rozhodnutí. Nejnovější nahoře. Formát: `datum | co | proč`.
 
+- 2026-12-02 | Ladění `TrendPullbackV1` ukončeno (strategie jako `2b683d0`); jednorázový OOS test neprošel (PF 0.57 < 1.3) → zpět do fáze 1 s novou myšlenkou | Podle ROADMAP se V1 podle OOS dat nedolaďuje. Okno OOS 2025-01-01 → 2026-12-02 je tím spotřebované; další strategie potřebuje jiný nezávislý test.
 - 2026-12-02 | Automatický IS backtest u PR a `git pull` po merge přes self-hosted runner na NASu (`.github/workflows/backtest.yml`); data a výsledky přes `RUNTIME_ROOT` v compose | Úkol jde zadat odkudkoli (i z pracovního PC jen přes prohlížeč) a výsledek přijde do PR bez ručních kroků na NASu. OOS zůstává ruční a jednorázový.
 - 2026-11-05 | `TrendPullbackV1`: vstup vyžaduje `close_4h > ema_fast_4h` místo `close_4h > ema_slow_4h` | Sjednocení s výstupem; Freqtrade při současném entry a exit signálu vstup zahodí a výstup odloží, takže stará podmínka slibovala vstupy, které nikdy nenastaly.
 - 2026-10-22 | Přidán `docs/ROADMAP.md`: fáze s kritérii, pořadí botů spot_swing → dca_core → futures, ostrý start 300 USD z měsíčních vkladů 200 USD | Jasné podmínky, kdy jít dál; nejrizikovější bot až nakonec.
